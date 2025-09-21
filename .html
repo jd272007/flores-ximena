@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Carta de Flores</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --card-w: 420px;
+      --card-h: 320px;
+      --accent: #ff85a2;
+      --accent-dark: #ff4d6d;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 30px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--accent-dark);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .card-wrapper {
+      width: calc(var(--card-w) + 40px);
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carta {
+      width: var(--card-w);
+      height: var(--card-h);
+      perspective: 1400px;
+      position: relative;
+    }
+
+    .carta-base {
+      position: absolute;
+      inset: 0;
+      background: #fffbea;
+      border: 4px solid var(--accent);
+      border-radius: 16px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      z-index: 1;
+    }
+
+    .contenido {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      text-align: center;
+    }
+    .contenido img {
+      max-width: 230px;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+    .contenido p {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #d6336c;
+    }
+
+    .tapa {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 8px;
+      bottom: 8px;
+      border-radius: 12px;
+      background: #ffe6f0;
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.3rem;
+      color: #d6336c;
+      padding: 20px;
+      box-shadow: inset 0 -5px 10px rgba(0,0,0,0.1);
+      transform-origin: bottom center;
+      transition: transform 0.8s ease;
+      backface-visibility: hidden;
+      z-index: 3;
+    }
+
+    .carta.abierta .tapa {
+      transform: rotateX(-180deg);
+    }
+
+    .carta.abierta .contenido {
+      opacity: 1;
+      transition-delay: 0.4s;
+    }
+
+    button {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -40px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(180deg, #ff93a6, #ff6b88);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+    button:hover { background: var(--accent-dark); transform: translateX(-50%) scale(1.05); }
+
+    @media (max-width: 500px) {
+      :root { --card-w: 320px; --card-h: 260px; }
+      button { bottom: -30px; padding: 10px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 id="mensaje">Si nadie te dio flores amarillas hoy, ximena 🌼</h1>
+
+    <div class="card-wrapper">
+      <div class="carta" id="carta">
+        <div class="carta-base">
+          <div class="contenido">
+            <img src="89C3E5FB-6ECE-43B7-A3BC-F7274F8E0EA6.png" alt="Flores">
+            <p>Con mucho cariño 💖</p>
+          </div>
+        </div>
+        <div class="tapa">🌼 Aquí hay algo especial para ti 🌼</div>
+      </div>
+      <button id="abrirBtn">Presióname</button>
+    </div>
+  </div>
+
+  <script>
+    const carta = document.getElementById("carta");
+    const boton = document.getElementById("abrirBtn");
+    const mensaje = document.getElementById("mensaje");
+
+    boton.addEventListener("click", () => {
+      carta.classList.toggle("abierta");
+      if (carta.classList.contains("abierta")) {
+        mensaje.textContent = "No te preocupes, Katis, que yo sí te doy 🌼";
+        boton.textContent = "Cerrar carta";
+      } else {
+        mensaje.textContent = "Si nadie te dio flores amarillas hoy, Katis 🌼";
+        boton.textContent = "Presióname";
+      }
+    });
+  </script>
+</body>
+</html>
